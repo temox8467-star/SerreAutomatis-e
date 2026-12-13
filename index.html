@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novawear</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Verdana, sans-serif;
+        background-color: #FFFFFF;
+        color: #1F2937;
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      header {
+        background-color: #FFFFFF;
+        color: #1F2937;
+        padding: 20px;
+        border-bottom: 3px solid #2E7D32;
+      }
+
+      .header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .left {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+      }
+
+      .Nova {
+        color: #1E3A8A;
+        font-weight: bold;
+      }
+
+      .Wear {
+        color: #2E7D32;
+        font-weight: bold;
+      }
+
+      .signature {
+        font-family: monospace;
+        color: #1F2937;
+        background-color: #E2E8F0;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .signature:hover {
+        transform: scale(1.08);
+        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+      }
+
+      #clignote {
+        width: 24px;
+        height: 24px;
+        background: #2E7D32;
+        border-radius: 50%;
+        animation: mymove 1.6s infinite;
+      }
+
+      @keyframes mymove {
+        from {
+          background-color: #2E7D32;
+          transform: scale(1);
+        }
+        to {
+          background-color: #86EFAC;
+          transform: scale(1.18);
+        }
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 10px;
+        border-top: 1px solid #E5E7EB;
+        margin-top: 15px;
+        padding-top: 15px;
+      }
+
+      nav a {
+        color: #0F172A;
+        background-color: #F1F5F9;
+        text-decoration: none;
+        font-weight: bold;
+        padding: 8px 16px;
+        border: 1px solid #CBD5E1;
+        border-radius: 6px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      }
+
+      nav a.active {
+        background-color: #1E3A8A;
+        color: #FFFFFF;
+        border-color: #1E3A8A;
+      }
+
+      nav a:hover,
+      nav a:focus-visible {
+        transform: scale(1.06) translateY(-2px);
+        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+        background-color: #E2E8F0;
+      }
+
+      nav a.active:hover,
+      nav a.active:focus-visible {
+        background-color: #1E3A8A;
+        color: #FFFFFF;
+      }
+
+      h1, h2, p {
+        text-align: center;
+      }
+
+      h1 {
+        color: #0F172A;
+        font-size: 21px;
+        margin: 0;
+      }
+
+      h2 {
+        color: #1E3A8A;
+        margin-top: 0;
+      }
+
+      p {
+        color: #374151;
+      }
+
+      .banniere {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        min-height: 320px;
+        border-bottom: 1px solid #E2E8F0;
+      }
+
+      .banniere-gauche {
+        background-color: #1E3A8A;
+        color: #FFFFFF;
+        padding: 52px 44px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      .banniere-droite {
+        background-color: #F1F5F9;
+        color: #1F2937;
+        padding: 44px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .banniere-droite blockquote {
+        margin: 0;
+        background-color: #FFFFFF;
+        color: #1E293B;
+        padding: 20px 24px;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 600;
+        border-left: 4px solid #2E7D32;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .banniere-droite blockquote:hover {
+        transform: scale(1.03) translateY(-2px);
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
+      }
+
+      .grille {
+        display: grid;
+        grid-template-columns: repeat(1, 2fr);
+        gap: 20px;
+        max-width: 1000px;
+        margin: 24px auto;
+        padding: 0 20px;
+      }
+
+      .carte {
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        padding: 20px;
+        background-color: #F8FAFC;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .carte:hover {
+        transform: scale(1.02) translateY(-3px);
+        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+      }
+
+      .carte p {
+        color: #374151;
+        margin-bottom: 6px;
+      }
+
+      .etape {
+        margin-bottom: 14px;
+      }
+
+      progress {
+        width: 100%;
+        height: 8px;
+        accent-color: #2E7D32;
+      }
+
+      .footer {
+        background-color: #0F172A;
+        color: #FFFFFF;
+        text-align: left;
+        padding: 14px 20px;
+        font-size: 12px;
+        margin-top: 64px;
+        border-top: 3px solid #2E7D32;
+      }
+
+      @media (max-width: 768px) {
+        .banniere {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-top">
+        <div class="left">
+          <span class="Nova">Nova</span><span class="Wear">Wear</span>
+          <div id="clignote"></div>
+        </div>
+        <h1>Contrôle intelligent et gestion pour serre automatisée</h1>
+        <div class="signature">T-mox</div>
+      </div>
+
+      <nav>
+        <a href="index.html" class="active">Accueil</a>
+        <a href="index4.html">Descriptions</a>
+        <a href="index2.html">SysML</a>
+        <a href="index3.html">Modèle 3D</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="banniere">
+        <div class="banniere-gauche">
+          <p style="color: #FFFFFF; text-align: left; font-weight: bold; font-size: 18px; margin: 0;">Serre automatisée et autonome pour le suivi des cultures.</p>
+        </div>
+        <div class="banniere-droite">
+          <blockquote>
+            « Capteurs, traitement et actionneurs réunis pour maintenir chaque culture dans ses consignes idéales. »
+          </blockquote>
+        </div>
+      </section>
+
+      <div class="grille">
+        <div class="carte">
+          <h2>Architecture &amp; Composants</h2>
+          <p>Grâce à notre serre automatisé la serre peut agir sans aide humaine</p>
+        </div>
+
+        <div class="carte">
+          <h2>États d'Avancement du projet</h2>
+
+          <div class="etape">
+            <p>Diagrammes SysML (exigences / structure) 90%</p>
+            <progress value="90" max="100"></progress>
+          </div>
+
+          <div class="etape">
+            <p>Modélisation 3D et structure du container 50%</p>
+            <progress value="50" max="100"></progress>
+          </div>
+
+          <div class="etape">
+            <p>Cahier des charges et choix technologiques 50%</p>
+            <progress value="50" max="100"></progress>
+          </div>
+
+          <div class="etape">
+            <p>Câblage physique et tests du code Arduino 50%</p>
+            <progress value="50" max="100"></progress>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="footer">
+      <p style="color: #FFFFFF; text-align: left; margin: 0;">NovaWear©</p>
+    </div>
+  </body>
+</html>
