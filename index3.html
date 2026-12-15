@@ -4,27 +4,34 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Novawear - Modèle 3D</title>
+
+    <!-- Importe la bibliothèque qui permet d'afficher et de manipuler un modèle 3D -->
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
     <style>
+      /* Permet de prendre en compte les bordures et les marges dans les dimensions */
       * {
         box-sizing: border-box;
       }
 
+      /* Mise en forme générale de la page */
       body {
         font-family: Verdana, sans-serif;
-        background-color: #FFFFFF;
-        color: #1F2937;
+        background-color: #F7F5F0;
+        color: #303238;
         margin: 0;
         line-height: 1.6;
       }
 
+      /* En-tête du site */
       header {
         background-color: #FFFFFF;
-        color: #1F2937;
+        color: #303238;
         padding: 20px;
-        border-bottom: 3px solid #2E7D32;
+        border-bottom: 3px solid #D98268;
       }
 
+      /* Organisation des éléments dans la partie supérieure de l'en-tête */
       .header-top {
         display: flex;
         justify-content: space-between;
@@ -33,6 +40,7 @@
         gap: 15px;
       }
 
+      /* Regroupe le logo, le nom NovaWear et le point animé */
       .left {
         display: inline-flex;
         align-items: center;
@@ -40,144 +48,181 @@
         font-size: 20px;
       }
 
+      /* Couleur et style de la première partie du nom */
       .Nova {
-        color: #1E3A8A;
+        color: #7654B8;
         font-weight: bold;
       }
 
+      /* Couleur et style de la deuxième partie du nom */
       .Wear {
-        color: #2E7D32;
+        color: #477783;
         font-weight: bold;
       }
 
+      /* Signature personnelle affichée dans l'en-tête */
       .signature {
         font-family: monospace;
-        color: #1F2937;
-        background-color: #E2E8F0;
+        color: #303238;
+        background-color: #EEE9F5;
         padding: 4px 10px;
         border-radius: 6px;
         font-weight: bold;
         transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
 
+      /* Agrandit légèrement la signature quand on passe la souris dessus */
       .signature:hover {
         transform: scale(1.08);
-        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+        box-shadow: 0 6px 14px rgba(48, 50, 56, 0.12);
       }
 
+      /* Petit point animé dans l'en-tête */
       #clignote {
         width: 24px;
         height: 24px;
-        background: #2E7D32;
+        background: #D98268;
         border-radius: 50%;
         animation: mymove 1.6s infinite;
       }
 
+      /* Animation du point avec un changement de couleur et un agrandissement */
       @keyframes mymove {
         from {
-          background-color: #2E7D32;
+          background-color: #D98268;
           transform: scale(1);
         }
         to {
-          background-color: #86EFAC;
+          background-color: #E4C45A;
           transform: scale(1.18);
         }
       }
 
+      /* Barre de navigation avec les liens vers les autres pages */
       nav {
         display: flex;
         justify-content: space-around;
         flex-wrap: wrap;
         gap: 10px;
-        border-top: 1px solid #E5E7EB;
+        border-top: 1px solid #E5E0E9;
         margin-top: 15px;
         padding-top: 15px;
       }
 
+      /* Apparence des liens de navigation */
       nav a {
-        color: #0F172A;
-        background-color: #F1F5F9;
+        color: #7654B8;
+        background-color: #F0ECF6;
         text-decoration: none;
         font-weight: bold;
         padding: 8px 16px;
-        border: 1px solid #CBD5E1;
+        border: 1px solid #DED5EA;
         border-radius: 6px;
         transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
       }
 
+      /* Indique la page actuellement ouverte */
       nav a.active {
-        background-color: #1E3A8A;
+        background-color: #7654B8;
         color: #FFFFFF;
-        border-color: #1E3A8A;
+        border-color: #7654B8;
       }
 
+      /* Effet au survol ou lorsque le lien est sélectionné au clavier */
       nav a:hover,
       nav a:focus-visible {
         transform: scale(1.06) translateY(-2px);
-        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
-        background-color: #E2E8F0;
+        box-shadow: 0 6px 14px rgba(118, 84, 184, 0.12);
+        background-color: #F2E5DF;
       }
 
+      /* Garde la couleur du lien actif même au survol */
       nav a.active:hover,
       nav a.active:focus-visible {
-        background-color: #1E3A8A;
+        background-color: #7654B8;
         color: #FFFFFF;
       }
 
+      /* Centre les titres et les paragraphes */
       h1, h2, p {
         text-align: center;
       }
 
+      /* Titre principal de l'en-tête */
       h1 {
-        color: #0F172A;
+        color: #303238;
         font-size: 21px;
         margin: 0;
       }
 
+      /* Titre de la partie principale */
       h2 {
-        color: #1E3A8A;
+        color: #7654B8;
         margin-top: 24px;
       }
 
+      /* Zone d'affichage du modèle 3D */
       model-viewer {
         width: 100%;
         max-width: 850px;
         height: 450px;
         margin: 24px auto;
         display: block;
-        border: 1px solid #CBD5E1;
+        border: 1px solid #DED5EA;
+        border-top: 4px solid #477783;
         border-radius: 8px;
-        background-color: #F8FAFC;
+        background-color: #EEE9F5;
         transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
 
+      /* Effet visuel lorsque la souris passe sur le modèle 3D */
       model-viewer:hover {
         transform: scale(1.015);
-        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+        box-shadow: 0 10px 24px rgba(48, 50, 56, 0.1);
       }
 
+      /* Pied de page du site */
       .footer {
-        background-color: #0F172A;
+        background-color: #303238;
         color: #FFFFFF;
         text-align: left;
         padding: 14px 20px;
         font-size: 12px;
         margin-top: 64px;
-        border-top: 3px solid #2E7D32;
+        border-top: 3px solid #E4C45A;
       }
+
+      /* Dimensions et affichage du logo */
+      .logo {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+        display: block;
+      }
+
+      /* Couleur des paragraphes */
+	  p {
+	     color: #B22030;
+	  }
+	 
     </style>
   </head>
   <body>
     <header>
       <div class="header-top">
         <div class="left">
+          <!-- Logo et nom de l'entreprise -->
+          <img src="logo.png" alt="Logo NovaWear" class="logo">
           <span class="Nova">Nova</span><span class="Wear">Wear</span>
           <div id="clignote"></div>
         </div>
+
+        <!-- Présentation du projet dans l'en-tête -->
         <h1>Contrôle intelligent et gestion pour serre automatisée</h1>
         <div class="signature">T-mox</div>
       </div>
 
+      <!-- Navigation entre les pages du site -->
       <nav>
         <a href="index.html">Accueil</a>
         <a href="index4.html">Descriptions</a>
@@ -187,20 +232,25 @@
     </header>
 
     <main>
+      <!-- Présentation du modèle 3D de la serre -->
       <h2>Modèle 3D de la serre</h2>
+	  <p>Voici à quoi ressemblera notre serre.</p>
+
+      <!-- Affichage du fichier 3D avec possibilité de le faire tourner et de zoomer -->
       <model-viewer
-  src="serre.glb"
-  alt="Notre modèle 3D"
-  camera-controls
-  auto-rotate
-  max-polar-angle="180deg"
-  min-polar-angle="0deg"
-  min-camera-orbit="auto auto 10%"
-  max-camera-orbit="auto auto 500%"
-  ar>
-</model-viewer>
+        src="serre.glb"
+        alt="Notre modèle 3D"
+        camera-controls
+        auto-rotate
+        max-polar-angle="180deg"
+        min-polar-angle="0deg"
+        min-camera-orbit="auto auto 10%"
+        max-camera-orbit="auto auto 500%"
+        ar>
+      </model-viewer>
     </main>
 
+    <!-- Pied de page avec le nom de l'entreprise -->
     <div class="footer">
       <p style="color: #FFFFFF; text-align: left; margin: 0;">NovaWear©</p>
     </div>
