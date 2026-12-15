@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaWear - Qui sommes-nous ?</title>
+
+    <style>
+        /* Permet de prendre en compte les bordures dans les dimensions */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Style général de la page */
+        body {
+            font-family: Verdana, sans-serif;
+            background-color: #F7F5F0;
+            color: #303238;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* EN-TÊTE */
+
+        /* Partie supérieure du site */
+        header {
+            background-color: #FFFFFF;
+            padding: 20px;
+            border-bottom: 3px solid #D98268;
+        }
+
+        /* Organise les éléments de l'en-tête */
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        /* Regroupe le logo et le nom de l'entreprise */
+        .left {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+        }
+
+        /* Couleur de la première partie du nom */
+        .Nova {
+            color: #7654B8;
+            font-weight: bold;
+        }
+
+        /* Couleur de la deuxième partie du nom */
+        .Wear {
+            color: #477783;
+            font-weight: bold;
+        }
+
+        /* Dimensions du logo */
+        .logo {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+        }
+
+        /* Ma signature sur le site */
+        .signature {
+            font-family: monospace;
+            color: #303238;
+            background-color: #EEE9F5;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+        }
+
+        /* Agrandit légèrement la signature au survol */
+        .signature:hover {
+            transform: scale(1.08);
+        }
+
+        /* Petit point animé dans l'en-tête */
+        #clignote {
+            width: 24px;
+            height: 24px;
+            background: #D98268;
+            border-radius: 50%;
+            animation: mymove 1.6s infinite alternate;
+        }
+
+        /* Animation du point avec un changement de couleur et de taille */
+        @keyframes mymove {
+            from {
+                background-color: #D98268;
+                transform: scale(1);
+            }
+
+            to {
+                background-color: #E4C45A;
+                transform: scale(1.18);
+            }
+        }
+
+        /* Titre principal */
+        h1 {
+            font-size: 21px;
+            color: #303238;
+            text-align: center;
+        }
+
+        /* NAVIGATION */
+
+        /* Organisation du menu de navigation */
+        nav {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-top: 1px solid #E5E0E9;
+            margin-top: 15px;
+            padding-top: 15px;
+        }
+
+        /* Apparence des liens du menu */
+        nav a {
+            color: #7654B8;
+            background-color: #F0ECF6;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 16px;
+            border: 1px solid #DED5EA;
+            border-radius: 6px;
+            transition: 0.2s ease;
+        }
+
+        /* Met en évidence la page actuellement ouverte */
+        nav a.active {
+            background-color: #7654B8;
+            color: #FFFFFF;
+            border-color: #7654B8;
+        }
+
+        /* Effet de déplacement au survol des liens */
+        nav a:hover {
+            transform: translateY(-2px);
+            background-color: #F2E5DF;
+        }
+
+        /* Garde le style du lien actif au survol */
+        nav a.active:hover {
+            background-color: #7654B8;
+            color: #FFFFFF;
+        }
+
+        /* PRÉSENTATION */
+
+        /* Centre et limite la largeur de la présentation */
+        .presentation {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        /* Titre de la présentation */
+        .presentation h2 {
+            color: #7654B8;
+            font-size: 30px;
+        }
+
+        /* Texte de présentation */
+        .presentation p {
+            max-width: 800px;
+            margin: 15px auto;
+            font-size: 16px;
+        }
+
+        /* Petite phrase mise en valeur sous la présentation */
+        .accroche {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #EEE9F5;
+            border-left: 4px solid #D98268;
+            color: #477783;
+            font-weight: bold;
+        }
+
+        /* ÉQUIPE */
+
+        /* Zone qui contient la présentation des membres */
+        .equipe {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        /* Titre de la partie équipe */
+        .equipe h2 {
+            text-align: center;
+            color: #7654B8;
+            margin-bottom: 30px;
+        }
+
+        /* Affiche les membres sur deux colonnes */
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        /* Présentation individuelle de chaque membre */
+        .membre {
+            background-color: #FFFFFF;
+            border: 1px solid #E2DDE8;
+            border-top: 4px solid #477783;
+            border-radius: 8px;
+            padding: 25px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        /* Effet au survol des présentations */
+        .membre:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(48, 50, 56, 0.09);
+        }
+
+        /* Nom du membre */
+        .membre h3 {
+            color: #7654B8;
+            margin-top: 0;
+            font-size: 21px;
+        }
+
+        /* Affichage du rôle de chaque membre */
+        .role {
+            color: #477783;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        /* Description des missions de chaque membre */
+        .membre p {
+            color: #303238;
+            font-size: 14px;
+        }
+
+        /* OBJECTIF COMMUN */
+
+        /* Encadré qui présente le but du projet */
+        .objectif {
+            max-width: 1000px;
+            margin: 55px auto;
+            padding: 30px;
+            background-color: #7654B8;
+            color: #FFFFFF;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        /* Titre de l'objectif commun */
+        .objectif h2 {
+            color: #FFFFFF;
+        }
+
+        /* Texte de présentation de l'objectif */
+        .objectif p {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        /* Met en évidence la phrase finale */
+        .objectif strong {
+            color: #E4C45A;
+        }
+
+        /* PIED DE PAGE */
+
+        /* Style du bas de page */
+        .footer {
+            background-color: #303238;
+            color: #FFFFFF;
+            text-align: left;
+            padding: 14px 20px;
+            font-size: 12px;
+            margin-top: 64px;
+            border-top: 3px solid #E4C45A;
+        }
+
+        /* Adaptation de la page aux écrans plus petits */
+        @media (max-width: 768px) {
+            /* Passe les membres sur une seule colonne */
+            .grille {
+                grid-template-columns: 1fr;
+            }
+
+            /* Réduit la taille du titre */
+            .presentation h2 {
+                font-size: 24px;
+            }
+
+            /* Adapte les marges de l'objectif */
+            .objectif {
+                margin: 35px 20px;
+            }
+
+            /* Centre les éléments de l'en-tête */
+            .header-top {
+                justify-content: center;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- EN-TÊTE DU SITE -->
+
+    <header>
+        <div class="header-top">
+
+            <!-- Logo et nom de NovaWear -->
+            <div class="left">
+                <img src="logo.png" alt="Logo NovaWear" class="logo">
+                <span class="Nova">Nova</span>
+                <span class="Wear">Wear</span>
+                <div id="clignote"></div>
+            </div>
+
+            <!-- Présentation rapide du projet -->
+            <h1>Contrôle intelligent et gestion pour serre automatisée</h1>
+
+            <!-- Signature personnelle -->
+            <div class="signature">T-mox</div>
+
+        </div>
+
+        <!-- MENU DE NAVIGATION -->
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="index4.html">Descriptions</a>
+            <a href="index2.html">SysML</a>
+            <a href="index3.html">Modèle 3D</a>
+            <a href="index5.html" class="active">Qui sommes-nous ?</a>
+        </nav>
+    </header>
+
+    <!-- PRÉSENTATION DE L'ÉQUIPE -->
+
+    <main>
+
+        <!-- Présentation générale du groupe et du projet -->
+        <section class="presentation">
+
+            <h2>Qui sommes-nous ?</h2>
+
+            <p>
+                Nous sommes une équipe de quatre élèves réunis autour
+                d'un projet commun : NovaWear.
+            </p>
+
+            <p>
+                Notre objectif est de concevoir une serre automatisée
+                installée dans un conteneur de 20 pieds, capable de
+                contrôler différentes conditions de culture grâce
+                aux technologies numériques et électroniques.
+            </p>
+
+            <!-- Phrase qui résume l'esprit de l'équipe -->
+            <div class="accroche">
+                Quatre compétences, une seule ambition.
+            </div>
+
+        </section>
+
+        <!-- PRÉSENTATION DES MEMBRES -->
+
+        <section class="equipe">
+
+            <h2>Notre équipe</h2>
+
+            <!-- Grille qui regroupe les quatre membres -->
+            <div class="grille">
+
+                <!-- Présentation de Témoé -->
+                <article class="membre">
+                    <h3>Témoé</h3>
+
+                    <div class="role">
+                        Développement du site web
+                    </div>
+
+                    <p>
+                        Responsable de la conception et du développement
+                        du site internet NovaWear, de son identité visuelle
+                        à la présentation des différentes fonctionnalités
+                        du projet.
+                    </p>
+                </article>
+
+                <!-- Présentation de Marina -->
+                <article class="membre">
+                    <h3>Marina</h3>
+
+                    <div class="role">
+                        Programmation Arduino
+                    </div>
+
+                    <p>
+                        Responsable de la programmation Arduino et de
+                        la gestion des composants électroniques permettant
+                        d'automatiser le fonctionnement de la serre.
+                    </p>
+                </article>
+
+                <!-- Présentation de Quentin -->
+                <article class="membre">
+                    <h3>Quentin</h3>
+
+                    <div class="role">
+                        Développement de l'application
+                    </div>
+
+                    <p>
+                        Responsable de la conception et du développement
+                        de l'application associée au projet NovaWear.
+                    </p>
+                </article>
+
+                <!-- Présentation de Dévon -->
+                <article class="membre">
+                    <h3>Dévon</h3>
+
+                    <div class="role">
+                        Modélisation 3D
+                    </div>
+
+                    <p>
+                        Responsable de la modélisation 3D de la serre,
+                        permettant de visualiser son apparence et
+                        l'organisation de son espace intérieur.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- OBJECTIF COMMUN -->
+
+        <section class="objectif">
+
+            <h2>Notre objectif commun</h2>
+
+            <p>
+                Avec NovaWear, nous cherchons à réunir nos compétences
+                en développement web, électronique, programmation
+                et modélisation 3D pour concevoir une solution de
+                culture automatisée.
+
+                <br><br>
+
+                <strong>NovaWear : imaginer, concevoir et automatiser
+                la serre de demain.</strong>
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+
+    <footer class="footer">
+        NovaWear©
+    </footer>
+
+</body>
+</html>
