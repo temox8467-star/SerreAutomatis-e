@@ -5,25 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Novawear - Descriptions</title>
     <style>
+      /* Permet de prendre en compte les bordures et les marges dans les dimensions */
       * {
         box-sizing: border-box;
       }
 
+      /* Mise en forme générale de la page */
       body {
         font-family: Verdana, sans-serif;
-        background-color: #FFFFFF;
-        color: #1F2937;
+        background-color: #F7F5F0;
+        color: #303238;
         margin: 0;
         line-height: 1.6;
       }
 
+      /* En-tête du site */
       header {
         background-color: #FFFFFF;
-        color: #1F2937;
+        color: #303238;
         padding: 20px;
-        border-bottom: 3px solid #2E7D32;
+        border-bottom: 3px solid #D98268;
       }
 
+      /* Organisation des éléments dans la partie supérieure de l'en-tête */
       .header-top {
         display: flex;
         justify-content: space-between;
@@ -32,6 +36,7 @@
         gap: 15px;
       }
 
+      /* Regroupe le logo, le nom NovaWear et le point animé */
       .left {
         display: inline-flex;
         align-items: center;
@@ -39,151 +44,280 @@
         font-size: 20px;
       }
 
+      /* Couleur et style de la première partie du nom */
       .Nova {
-        color: #1E3A8A;
+        color: #7654B8;
         font-weight: bold;
       }
 
+      /* Couleur et style de la deuxième partie du nom */
       .Wear {
-        color: #2E7D32;
+        color: #477783;
         font-weight: bold;
       }
 
+      /* Signature personnelle affichée dans l'en-tête */
       .signature {
         font-family: monospace;
-        color: #1F2937;
-        background-color: #E2E8F0;
+        color: #303238;
+        background-color: #EEE9F5;
         padding: 4px 10px;
         border-radius: 6px;
         font-weight: bold;
         transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
 
+      /* Agrandit légèrement la signature quand on passe la souris dessus */
       .signature:hover {
         transform: scale(1.08);
-        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+        box-shadow: 0 6px 14px rgba(48, 50, 56, 0.12);
       }
 
+      /* Petit point animé dans l'en-tête */
       #clignote {
         width: 24px;
         height: 24px;
-        background: #2E7D32;
+        background: #D98268;
         border-radius: 50%;
         animation: mymove 1.6s infinite;
       }
 
+      /* Animation du point avec un changement de couleur et un agrandissement */
       @keyframes mymove {
         from {
-          background-color: #2E7D32;
+          background-color: #D98268;
           transform: scale(1);
         }
         to {
-          background-color: #86EFAC;
+          background-color: #E4C45A;
           transform: scale(1.18);
         }
       }
 
+      /* Barre de navigation entre les différentes pages */
       nav {
         display: flex;
         justify-content: space-around;
         flex-wrap: wrap;
         gap: 10px;
-        border-top: 1px solid #E5E7EB;
+        border-top: 1px solid #E5E0E9;
         margin-top: 15px;
         padding-top: 15px;
       }
 
+      /* Apparence des liens de navigation */
       nav a {
-        color: #0F172A;
-        background-color: #F1F5F9;
+        color: #7654B8;
+        background-color: #F0ECF6;
         text-decoration: none;
         font-weight: bold;
         padding: 8px 16px;
-        border: 1px solid #CBD5E1;
+        border: 1px solid #DED5EA;
         border-radius: 6px;
         transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
       }
 
+      /* Indique la page actuellement ouverte */
       nav a.active {
-        background-color: #1E3A8A;
+        background-color: #7654B8;
         color: #FFFFFF;
-        border-color: #1E3A8A;
+        border-color: #7654B8;
       }
 
+      /* Effet au survol ou lorsque le lien est sélectionné au clavier */
       nav a:hover,
       nav a:focus-visible {
         transform: scale(1.06) translateY(-2px);
-        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
-        background-color: #E2E8F0;
+        box-shadow: 0 6px 14px rgba(118, 84, 184, 0.12);
+        background-color: #F2E5DF;
       }
 
+      /* Garde la couleur du lien actif même au survol */
       nav a.active:hover,
       nav a.active:focus-visible {
-        background-color: #1E3A8A;
+        background-color: #7654B8;
         color: #FFFFFF;
       }
 
+      /* Titre principal de l'en-tête */
       h1 {
-        color: #0F172A;
+        color: #303238;
         font-size: 21px;
         margin: 0;
         text-align: center;
       }
 
+      /* Limite la largeur du contenu et le centre sur la page */
       main {
         max-width: 820px;
         margin: 32px auto;
         padding: 0 24px;
       }
 
-      h2, h3, h4 {
-        color: #1E3A8A;
+      /* Mise en forme des titres des différentes parties */
+      h2, h3, h4, h5, h6, h7 {
+        color: #7654B8;
         font-size: 20px;
         padding-bottom: 6px;
-        border-bottom: 2px solid #2E7D32;
+        border-bottom: 2px solid #D98268;
         margin-top: 28px;
       }
 
+      /* Décale les listes vers la droite pour mieux les organiser */
       ul {
         padding-left: 20px;
       }
 
+      /* Mise en forme des éléments des listes */
       li {
         margin-bottom: 10px;
-        color: #374151;
+        color: #303238;
         text-align: left;
         padding: 6px 10px;
         border-radius: 6px;
         transition: transform 0.2s ease, background-color 0.2s ease;
       }
 
+      /* Petit effet visuel lorsque la souris passe sur un élément de liste */
       li:hover {
         transform: scale(1.02);
-        background-color: #F8FAFC;
+        background-color: #EEE9F5;
       }
 
+      /* Pied de page du site */
       .footer {
-        background-color: #0F172A;
+        background-color: #303238;
         color: #FFFFFF;
         text-align: left;
         padding: 14px 20px;
         font-size: 12px;
         margin-top: 64px;
-        border-top: 3px solid #2E7D32;
+        border-top: 3px solid #E4C45A;
       }
+
+      /* Barre de navigation rapide qui reste visible pendant le défilement */
+      .quick-nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #F7F5F0;
+        border-bottom: 1px solid #E2DDE8;
+        padding: 12px;
+        display: flex;
+        justify-content: center;
+      }
+
+      /* Positionne le menu déroulant */
+      .quick-nav details {
+        position: relative;
+      }
+
+      /* Apparence du bouton qui permet d'ouvrir le menu */
+      .quick-nav summary {
+        cursor: pointer;
+        color: #7654B8;
+        font-size: 13px;
+        font-weight: bold;
+        padding: 8px 14px;
+        background-color: #F0ECF6;
+        border: 1px solid #DED5EA;
+        border-radius: 6px;
+        list-style: none;
+      }
+
+      /* Change l'apparence du bouton au survol */
+      .quick-nav summary:hover {
+        color: #FFFFFF;
+        background-color: #477783;
+      }
+
+      /* Organisation des liens dans le menu déroulant */
+      .quick-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: #FFFFFF;
+        min-width: 190px;
+        border: 1px solid #DED5EA;
+        box-shadow: 0 5px 12px rgba(48, 50, 56, 0.12);
+        display: flex;
+        flex-direction: column;
+        padding: 8px;
+      }
+
+      /* Apparence des liens du menu rapide */
+      .quick-menu a {
+        padding: 8px;
+        color: #7654B8;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+      }
+
+      /* Change la couleur des liens au survol */
+      .quick-menu a:hover {
+        background-color: #F2E5DF;
+        color: #477783;
+      }
+
+      /* Dimensions et affichage du logo */
+      .logo {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+        display: block;
+      }
+
+      /* Grille qui organise les différentes parties de la description */
+	    .grille {
+        display: grid;
+        grid-template-columns: repeat(1, 2fr);
+        gap: 20px;
+        max-width: 1500px;
+        margin: 24px auto;
+        padding: 0 20px;
+      }
+
+      /* Présentation de chaque partie dans une carte */
+      .carte {
+        border: 1px solid #E2DDE8;
+        border-top: 4px solid #477783;
+        border-radius: 8px;
+        padding: 20px;
+        background-color: #FFFFFF;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      /* Effet de déplacement et d'ombre au survol des cartes */
+      .carte:hover {
+        transform: scale(1.02) translateY(-3px);
+        box-shadow: 0 10px 20px rgba(48, 50, 56, 0.08);
+      }
+
+      /* Mise en forme des paragraphes dans les cartes */
+      .carte p {
+        color: #303238;
+        margin-bottom: 6px;
+      }
+
     </style>
   </head>
   <body>
     <header>
       <div class="header-top">
         <div class="left">
+          <!-- Logo et nom de l'entreprise -->
+          <img src="logo.png" alt="Logo NovaWear" class="logo">
           <span class="Nova">Nova</span><span class="Wear">Wear</span>
           <div id="clignote"></div>
         </div>
+
+        <!-- Présentation du projet dans l'en-tête -->
         <h1>Contrôle intelligent et gestion pour serre automatisée</h1>
         <div class="signature">T-mox</div>
       </div>
 
+      <!-- Navigation entre les pages du site -->
       <nav>
         <a href="index.html">Accueil</a>
         <a href="index4.html" class="active">Descriptions</a>
@@ -193,20 +327,85 @@
     </header>
 
     <main>
-      <h2>1. Objectif du système</h2>
-      <p>NovaWear est une serre automatisée conçue pour réguler l'environnement des cultures de manière autonome. Le système surveille les paramètres clés et déclenche les actions nécessaires sans intervention humaine continue.</p>
+      <!-- Menu pour accéder directement aux différentes parties de la page -->
+      <div class="quick-nav">
+        <details>
+          <summary>Navigation rapide ▼</summary>
+          <div class="quick-menu">
+            <a href="#mesures">Mesures</a>
+            <a href="#hydraulique">Hydraulique</a>
+            <a href="#climat">Climat</a>
+            <a href="#energie">Énergie</a>
+            <a href="#automatisation">Automatisation</a>
+          </div>
+        </details>
+      </div>
 
-      <h3>2. Acquisition des mesures</h3>
-      <ul>
-        <li>Mesure continue de la température et de l'humidité (air et sol).</li>
-        <li>Suivi de la luminosité ambiante.</li>
-        <li>Transmission des relevés vers la carte de commande.</li>
-      </ul>
+      <!-- Regroupe les six grandes parties qui expliquent le fonctionnement de la serre -->
+      <div class="grille">
 
-      <h4>3. Commande des actionneurs</h4>
-      <p>À partir des consignes définies, le programme commande des actionneurs (pompe, ventilation, éclairage ou ouverture) pour ramener la serre dans sa zone idéale.</p>
+        <!-- 01 : Récupération des informations provenant des capteurs -->
+        <div class="carte">
+          <h2 id="mesures">01. Acquisition des mesures</h2>
+          <li>Température : Des capteurs surveillent la température à l'intérieur du container.</li>
+          <li>Humidité : Des sondes mesurent l'humidité de l'air et du sol.</li>
+          <li>Luminosité : Un capteur mesure la lumière disponible pour les plantes.</li>
+          <li>Transmission : Les données récupérées sont envoyées à la carte de commande.</li>
+        </div>
+
+        <!-- 02 : Gestion de l'eau et de l'irrigation -->
+        <div class="carte">
+          <h3 id="hydraulique">02. Gestion hydraulique</h3>
+          <ul>
+            <li>Stockage : Un réservoir conserve l'eau nécessaire à l'irrigation.</li>
+            <li>Niveau d'eau : Des flotteurs surveillent la quantité d'eau présente dans le réservoir.</li>
+            <li>Remplissage : Un système de remplissage permet de rajouter de l'eau lorsque le niveau devient trop bas.</li>
+            <li>Protection : Une vanne motorisée permet de contrôler l'arrivée d'eau et d'éviter les débordements.</li>
+            <li>Irrigation : Des pompes distribuent l'eau aux différentes cultures.</li>
+            <li>Solution nutritive : Des pompes permettent d'ajouter les nutriments nécessaires aux plantes.</li>
+            <li>Qualité de l'eau : Des sondes mesurent le pH et la conductivité électrique (EC) de la solution.</li>
+          </ul>
+        </div>
+
+        <!-- 03 : Surveillance et régulation des conditions climatiques -->
+        <div class="carte">
+          <h4 id="climat">03. Régulation climatique</h4>
+          <li>Température : Des capteurs suivent les variations de température dans la serre.</li>
+          <li>Humidité : Des capteurs surveillent l'humidité de l'air.</li>
+          <li>Ventilation : Un extracteur renouvelle l'air lorsque les conditions intérieures le nécessitent.</li>
+          <li>Régulation : La ventilation est commandée automatiquement selon les mesures récupérées.</li>
+        </div>
+
+        <!-- 04 : Éclairage nécessaire au développement des cultures -->
+        <div class="carte">    
+          <h5>04. Éclairage horticole</h5>
+          <li>Éclairage LED : Des lampes horticoles fournissent une lumière adaptée au développement des plantes.</li>
+          <li>Programmation : Une minuterie contrôle les horaires d'allumage et d'extinction.</li>
+          <li>Gestion : L'éclairage peut fonctionner selon une durée définie pour chaque journée.</li>
+        </div>
+
+        <!-- 05 : Production, stockage et distribution de l'énergie -->
+        <div class="carte">
+          <h6 id="energie">05. Alimentation énergétique</h6>
+          <li>Production : Des panneaux solaires installés sur le toit produisent de l'électricité.</li>
+          <li>Régulation : Un régulateur MPPT optimise la récupération de l'énergie solaire.</li>
+          <li>Stockage : Des batteries LiFePO4 conservent l'énergie produite.</li>
+          <li>Conversion : Un onduleur transforme le courant continu en courant alternatif si nécessaire.</li>
+          <li>Alimentation de secours : Une alimentation électrique secondaire peut prendre le relais lorsque l'énergie solaire ne suffit pas.</li>
+        </div>
+
+        <!-- 06 : Partie centrale qui analyse les informations et commande les équipements -->
+        <div class="carte">
+          <h7 id="automatisation">06. Système de commande et automatisation</h7><br>
+          <br><li>Centralisation : Une carte de commande récupère les informations envoyées par les différents capteurs.</li>
+          <li>Traitement : Le programme analyse les mesures et les compare aux valeurs définies.</li>
+          <li>Commande : Le système pilote les pompes, l'éclairage et la ventilation.</li>
+          <li>Automatisation : Les équipements peuvent fonctionner automatiquement sans intervention permanente de l'utilisateur.</li>
+        </div>
+      </div>
     </main>
 
+    <!-- Pied de page avec le nom de l'entreprise -->
     <div class="footer">
       <p style="color: #FFFFFF; text-align: left; margin: 0;">NovaWear©</p>
     </div>
