@@ -302,8 +302,8 @@
       /* Je fixe les dimensions du logo et object-fit permet de conserver
          ses proportions sans déformer l'image. */
       .logo {
-        width: 42px;
-        height: 42px;
+        width: 75px;
+        height: 72px;
         object-fit: contain;
         display: block;
       }
@@ -319,7 +319,7 @@
           <img src="logo.png" alt="Logo NovaWear" class="logo">
 
           <!-- Le nom est séparé en deux parties pour appliquer deux couleurs. -->
-          <span class="Nova">Nova</span><span class="Wear">Wear</span>
+          <a href="index.html"><span class="Nova">Nova</span><span class="Wear">Wear</span></a>
 
           <!-- Ce point est animé grâce à la règle CSS #clignote. -->
           <div id="clignote"></div>
@@ -339,7 +339,9 @@
         <a href="index4.html">Descriptions</a>
         <a href="index2.html">SysML</a>
         <a href="index3.html">Modèle 3D</a>
-        <a href="index5.html">Qui sommes-nous ?</a>
+		<a href="index5.html">Qui sommes-nous ?</a>
+		<a href="index6.html">Application</a>
+		<a href="index7.html">Programmation</a>
       </nav>
     </header>
 
@@ -389,7 +391,11 @@
           </div>
 
           <div class="etape">
-            <p>Câblage physique et tests du code Arduino 70%</p>
+            <p>Câblage physique et tests du code Arduino 38%</p>
+            <progress value="38" max="100"></progress>
+          </div>          
+		  <div class="etape">
+            <p>Application 70%</p>
             <progress value="70" max="100"></progress>
           </div>
         </div>
