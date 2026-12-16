@@ -262,8 +262,8 @@
 
       /* Dimensions et affichage du logo */
       .logo {
-        width: 42px;
-        height: 42px;
+        width: 75px;
+        height: 72px;
         object-fit: contain;
         display: block;
       }
@@ -273,9 +273,9 @@
         display: grid;
         grid-template-columns: repeat(1, 2fr);
         gap: 20px;
-        max-width: 1500px;
+        max-width: 2000px;
         margin: 24px auto;
-        padding: 0 20px;
+        padding: 0 10px;
       }
 
       /* Présentation de chaque partie dans une carte */
@@ -283,7 +283,7 @@
         border: 1px solid #E2DDE8;
         border-top: 4px solid #477783;
         border-radius: 8px;
-        padding: 20px;
+        padding: 35px;
         background-color: #FFFFFF;
         transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
@@ -308,7 +308,7 @@
         <div class="left">
           <!-- Logo et nom de l'entreprise -->
           <img src="logo.png" alt="Logo NovaWear" class="logo">
-          <span class="Nova">Nova</span><span class="Wear">Wear</span>
+          <a href="index.html"><span class="Nova">Nova</span><span class="Wear">Wear</span></a>
           <div id="clignote"></div>
         </div>
 
@@ -324,6 +324,8 @@
         <a href="index2.html">SysML</a>
         <a href="index3.html">Modèle 3D</a>
 		<a href="index5.html">Qui sommes-nous ?</a>
+		<a href="index6.html">Application</a>
+		<a href="index7.html">Programmation</a>
       </nav>
     </header>
 
@@ -346,7 +348,7 @@
       <div class="grille">
 
         <!-- 01 : Récupération des informations provenant des capteurs -->
-        <div class="carte">
+		<div class="carte">
           <h2 id="mesures">01. Acquisition des mesures</h2>
           <li>Température : Des capteurs surveillent la température à l'intérieur du container.</li>
           <li>Humidité : Des sondes mesurent l'humidité de l'air et du sol.</li>
