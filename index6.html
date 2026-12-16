@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+   <meta charset="utf-8">
+   <title>Novawear - Applications</title>
+   <style>
+   /* Je commence par utiliser box-sizing pour faciliter la gestion des dimensions.
+         Cela permet d'inclure les bordures et les espacements dans la taille des éléments. */
+      * {
+        box-sizing: border-box;
+      }
+
+      /* Je définis ici l'apparence générale de ma page :
+         - Verdana pour avoir un texte lisible.
+         - Une couleur de fond claire pour éviter un blanc trop agressif.
+         - Une couleur sombre pour garder un bon contraste.
+         - line-height pour aérer les textes. */
+      body {
+        font-family: Verdana, sans-serif;
+        background-color: #F7F5F0;
+        color: #303238;
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      /* Le header contient l'identité de NovaWear et le menu.
+         J'utilise un fond blanc et une bordure corail pour le distinguer du reste de la page. */
+      header {
+        background-color: #FFFFFF;
+        color: #303238;
+        padding: 20px;
+        border-bottom: 3px solid #D98268;
+      }
+
+      /* J'utilise Flexbox pour aligner les éléments du haut de page.
+         space-between répartit les éléments et flex-wrap permet de passer à la ligne
+         si l'écran devient trop petit. */
+      .header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      /* Cette classe regroupe le logo, le nom de l'entreprise et le point animé. */
+      .left {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+      }
+
+      /* Je sépare les deux parties du nom pour utiliser deux couleurs différentes. */
+      .Nova {
+        color: #7654B8;
+        font-weight: bold;
+      }
+
+      .Wear {
+        color: #477783;
+        font-weight: bold;
+      }
+
+      /* Ma signature est présentée dans un petit encadré.
+         J'utilise monospace pour lui donner un style différent du reste du texte.
+         La transition rend le changement d'apparence plus fluide au survol. */
+      .signature {
+        font-family: monospace;
+        color: #303238;
+        background-color: #EEE9F5;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      /* Au survol, la signature s'agrandit légèrement et gagne une ombre. */
+      .signature:hover {
+        transform: scale(1.08);
+        box-shadow: 0 6px 14px rgba(48, 50, 56, 0.12);
+      }
+
+      /* Je crée un point circulaire qui sert d'élément animé dans l'identité visuelle. */
+      #clignote {
+        width: 24px;
+        height: 24px;
+        background: #D98268;
+        border-radius: 50%;
+        animation: mymove 1.6s infinite;
+      }
+
+      /* Cette animation fait varier la couleur et la taille du point.
+         Elle se répète en continu grâce à infinite. */
+      @keyframes mymove {
+        from {
+          background-color: #D98268;
+          transform: scale(1);
+        }
+        to {
+          background-color: #E4C45A;
+          transform: scale(1.18);
+        }
+      }
+
+      /* J'utilise Flexbox pour organiser les liens du menu.
+         Les liens sont répartis horizontalement et peuvent revenir à la ligne. */
+      nav {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 10px;
+        border-top: 1px solid #E5E0E9;
+        margin-top: 15px;
+        padding-top: 15px;
+      }
+
+      /* Je personnalise les liens pour qu'ils ressemblent à des boutons.
+         J'enlève le soulignement et j'ajoute des espacements et des bordures. */
+      nav a {
+        color: #7654B8;
+        background-color: #F0ECF6;
+        text-decoration: none;
+        font-weight: bold;
+        padding: 8px 16px;
+        border: 1px solid #DED5EA;
+        border-radius: 6px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      }
+
+      /* La classe active permet de montrer sur quelle page on se trouve.
+         Ici, l'accueil est mis en évidence. */
+      nav a.active {
+        background-color: #7654B8;
+        color: #FFFFFF;
+        border-color: #7654B8;
+      }
+
+      /* J'ajoute un effet au survol et à la navigation au clavier.
+         Le bouton se soulève légèrement et une ombre apparaît. */
+      nav a:hover,
+      nav a:focus-visible {
+        transform: scale(1.06) translateY(-2px);
+        box-shadow: 0 6px 14px rgba(118, 84, 184, 0.12);
+        background-color: #F2E5DF;
+      }
+
+      /* Je conserve les couleurs du bouton actif même lorsqu'on le survole. */
+      nav a.active:hover,
+      nav a.active:focus-visible {
+        background-color: #7654B8;
+        color: #FFFFFF;
+      }
+
+      /* Je centre les titres et les paragraphes de manière générale. */
+      h1, h2, p {
+        text-align: center;
+      }
+
+      /* Le titre principal est volontairement assez petit pour rester intégré au header. */
+      h1 {
+        color: #7654B8;
+        font-size: 21px;
+        margin: 0;
+      }
+
+      /* Les titres de section utilisent le violet pour garder une identité visuelle cohérente. */
+      h2 {
+        color: #7654B8;
+        margin-top: 0;
+      }
+
+      p {
+        color: #303238;
+      }
+
+      /* Je construis la bannière avec CSS Grid.
+         Les deux colonnes n'ont pas exactement la même largeur :
+         la partie gauche est légèrement plus grande. */
+      .banniere {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        min-height: 320px;
+        border-bottom: 2px solid #D98268;
+      }
+
+      /* La partie gauche présente directement le projet.
+         J'utilise Flexbox pour placer le texte au centre verticalement. */
+      .banniere-gauche {
+        background-color: #7654B8;
+        color: #FFFFFF;
+        padding: 52px 44px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      /* La partie droite utilise une couleur plus claire pour créer un contraste
+         avec le violet de la partie gauche. */
+      .banniere-droite {
+        background-color: #EAE6EF;
+        color: #303238;
+        padding: 44px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      /* Je mets la phrase de présentation dans un bloc distinct.
+         La bordure corail sur le côté permet de la mettre en valeur. */
+      .banniere-droite blockquote {
+        margin: 0;
+        background-color: #FFFFFF;
+        color: #303238;
+        padding: 20px 24px;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 600;
+        border-left: 4px solid #D98268;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      /* Le bloc réagit au passage de la souris avec un léger agrandissement. */
+      .banniere-droite blockquote:hover {
+        transform: scale(1.03) translateY(-2px);
+        box-shadow: 0 8px 18px rgba(48, 50, 56, 0.08);
+      }
+
+      /* J'utilise Grid pour organiser les cartes de la page.
+         max-width évite qu'elles deviennent trop larges sur les grands écrans.
+         Les marges auto permettent de centrer la grille. */
+      .grille {
+        display: grid;
+        grid-template-columns: repeat(1, 2fr);
+        gap: 20px;
+        max-width: 1000px;
+        margin: 24px auto;
+        padding: 0 20px;
+      }
+
+      /* Chaque carte possède un fond blanc et une bordure supérieure colorée.
+         Cela permet de séparer visuellement les informations. */
+      .carte {
+        border: 1px solid #E2DDE8;
+        border-top: 4px solid #477783;
+        border-radius: 8px;
+        padding: 20px;
+        background-color: #FFFFFF;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      /* Au survol, les cartes se soulèvent légèrement.
+         L'effet reste discret pour ne pas gêner la lecture. */
+      .carte:hover {
+        transform: scale(1.02) translateY(-3px);
+        box-shadow: 0 10px 20px rgba(48, 50, 56, 0.08);
+      }
+
+      /* Je garde une couleur de texte uniforme dans les cartes. */
+      .carte p {
+        color: #303238;
+        margin-bottom: 6px;
+      }
+
+      /* Cette classe permet de séparer les différentes étapes du projet. */
+      .etape {
+        margin-bottom: 14px;
+      }
+
+      /* Je personnalise les barres de progression pour montrer visuellement
+         l'avancement des différentes parties du projet. */
+      progress {
+        width: 100%;
+        height: 8px;
+        accent-color: #D98268;
+      }
+
+      /* Le footer termine la page.
+         J'utilise un fond sombre et une bordure jaune pour rappeler les couleurs du site. */
+      .footer {
+        background-color: #303238;
+        color: #FFFFFF;
+        text-align: left;
+        padding: 14px 20px;
+        font-size: 12px;
+        margin-top: 64px;
+        border-top: 3px solid #E4C45A;
+      }
+
+      /* Adaptation pour les écrans de largeur inférieure ou égale à 768px.
+         Les deux parties de la bannière passent l'une sous l'autre
+         pour éviter qu'elles soient trop serrées. */
+      @media (max-width: 768px) {
+        .banniere {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Je fixe les dimensions du logo et object-fit permet de conserver
+         ses proportions sans déformer l'image. */
+      .logo {
+        width: 75px;
+        height: 72px;
+        object-fit: contain;
+        display: block;
+      }
+	  .construction {
+	  text-align: center;
+	  padding: 350px;
+	  }
+	  </style>
+	</head>	
+ <body>
+    <!-- Le header regroupe les éléments d'identité et la navigation du site. -->
+    <header>
+      <div class="header-top">
+        <div class="left">
+          <!-- J'intègre le logo de l'entreprise avec un texte alternatif. -->
+          <img src="logo.png" alt="Logo NovaWear" class="logo">
+
+          <!-- Le nom est séparé en deux parties pour appliquer deux couleurs. -->
+          <a href="index.html"><span class="Nova">Nova</span><span class="Wear">Wear</span></a>
+
+          <!-- Ce point est animé grâce à la règle CSS #clignote. -->
+          <div id="clignote"></div>
+        </div>
+
+        <!-- Le titre explique directement l'objectif du projet. -->
+        <h1>Contrôle intelligent et gestion pour serre automatisée</h1>
+
+        <!-- Ma signature permet d'identifier le travail réalisé. -->
+        <div class="signature">T-mox</div>
+      </div>
+
+      <!-- Le menu permet de naviguer entre les différentes pages du projet.
+           La classe active indique que l'utilisateur se trouve sur l'accueil. -->
+      <nav>
+        <a href="index.html">Accueil</a>
+        <a href="index4.html">Descriptions</a>
+        <a href="index2.html">SysML</a>
+        <a href="index3.html">Modèle 3D</a>
+		<a href="index5.html">Qui sommes-nous ?</a>
+		<a href="index6.html" class="active">Application</a>
+		<a href="index7.html">Programmation</a>
+      </nav>
+    </header>
+	<div class="construction">
+	<h2>En construction</h2>
+	</div>
+	 <main>
+	 </body>
